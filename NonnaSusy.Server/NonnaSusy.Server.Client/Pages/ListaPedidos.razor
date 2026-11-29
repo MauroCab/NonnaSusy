@@ -1,0 +1,564 @@
+﻿@page "/ListaPedidos"
+@using NonnaSusy.DB.Data.Entities
+@rendermode InteractiveAuto
+
+<section>
+    <div class="page-shell">
+        <main class="main-content">
+            <div class="flex flex-col w-full">
+                <div class="content-container">
+                    <!-- Top Bar: Context & Date Selector Controls -->
+                    <div class="summary-panel">
+                        <div class="intro-block">
+                            <div class="eyebrow">
+                                <span class="status-dot"></span>
+                                <span class="eyebrow-text">
+                                    Despacho
+                                    Diario • Distribución
+                                </span>
+                            </div>
+                            <h1 class="page-title">Pedidos por Cliente</h1>
+                            <p class="page-description">
+                                Listado directo de unidades por artículo para
+                                preparación y carga rápida.
+                            </p>
+                            <div class="stats-row">
+                                <div class="stat-block">
+                                    <span class="eyebrow-text">
+                                        Unidades
+                                        Totales
+                                    </span>
+                                    <div class="stat-value-row">
+                                        <span class="stat-number primary-number">208</span><span class="page-description">unidades</span>
+                                    </div>
+                                </div>
+                                <div class="stat-divider"></div>
+                                <div class="stat-block">
+                                    <span class="eyebrow-text">Clientes</span>
+                                    <div class="stat-value-row">
+                                        <span class="stat-number">8</span><span class="page-description">activos</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Prominent Date Filter Controller -->
+                        <div class="date-filter">
+                            <div class="date-label-wrap">
+                                <span class="material-symbols-outlined icon-primary">calendar_today</span>
+                                <label class="date-label"
+                                       for="order-date-picker">Fecha de pedidos:</label>
+                            </div>
+                            <div class="date-controls">
+                                <button class="date-nav-button"
+                                        id="prev-day-btn" title="Día anterior">
+                                    <span class="material-symbols-outlined icon-small">chevron_left</span>
+                                </button>
+                                <input class="date-input"
+                                       id="order-date-picker" type="date" value="2024-05-18">
+                                <button class="date-nav-button"
+                                        id="next-day-btn" title="Día siguiente">
+                                    <span class="material-symbols-outlined icon-small">chevron_right</span>
+                                </button>
+                                <button id="today-btn" class="today-button" type="button">Hoy</button>
+                            </div>
+                        </div>
+                    </div>
+                    <section class="toolbar" aria-label="Filtros">
+                        <div class="search-control">
+                            <span class="material-symbols-outlined">search</span>
+                            <input id="client-search-input" type="search" placeholder="Buscar cliente o producto..." aria-label="Buscar cliente o producto">
+                            <button id="clear-search-btn" class="clear-search hidden" type="button" aria-label="Limpiar búsqueda">×</button>
+                        </div><span id="client-count-badge" class="client-count">8 Clientes</span>
+                    </section>
+
+                    <!-- Clients Group List -->
+                    <div class="clients-grid" id="clients-container">
+                        <!-- CLIENT 1 (8 products) -->
+                        <div class="client-card"
+                             data-client-name="DISTRIBUIDORA NORTE S.A.">
+                            <div>
+                                <div class="client-heading">
+                                    <div>
+                                        <h2 class="client-name">
+                                            DISTRIBUIDORA NORTE S.A.
+                                        </h2>
+                                    </div>
+                                    <span class="client-total">
+                                        Total:
+                                        <span class="client-total-number">64</span>
+                                    </span>
+                                </div>
+                                <div class="products-section">
+                                    <div class="products-header">
+                                        <span>Producto</span>
+                                        <span class="quantity-heading">Cantidad</span>
+                                    </div>
+                                    <div class="product-rows-container">
+                                        <div class="product-item"
+                                             data-product-name="Aceite de Girasol 1.5L">
+                                            <span class="product-name">
+                                                Aceite de Girasol
+                                                1.5L
+                                            </span>
+                                            <span class="product-quantity">6</span>
+                                        </div>
+                                        <div class="product-item"
+                                             data-product-name="Harina de Trigo 000 1kg">
+                                            <span class="product-name">
+                                                Harina de Trigo 000
+                                                1kg
+                                            </span>
+                                            <span class="product-quantity">12</span>
+                                        </div>
+                                        <div class="product-item"
+                                             data-product-name="Azúcar Blanco 1kg">
+                                            <span class="product-name">Azúcar Blanco 1kg</span>
+                                            <span class="product-quantity">10</span>
+                                        </div>
+                                        <div class="product-item"
+                                             data-product-name="Fideos Tallarín 500g">
+                                            <span class="product-name">
+                                                Fideos Tallarín
+                                                500g
+                                            </span>
+                                            <span class="product-quantity">8</span>
+                                        </div>
+                                        <div class="product-item"
+                                             data-product-name="Puré de Tomate 520g">
+                                            <span class="product-name">Puré de Tomate 520g</span>
+                                            <span class="product-quantity">14</span>
+                                        </div>
+                                        <div class="product-item"
+                                             data-product-name="Galletitas Dulces 150g">
+                                            <span class="product-name">
+                                                Galletitas Dulces
+                                                150g
+                                            </span>
+                                            <span class="product-quantity">5</span>
+                                        </div>
+                                        <div class="product-item"
+                                             data-product-name="Café Molido 250g">
+                                            <span class="product-name">Café Molido 250g</span>
+                                            <span class="product-quantity">4</span>
+                                        </div>
+                                        <div class="product-item"
+                                             data-product-name="Yerba Mate 1kg">
+                                            <span class="product-name">Yerba Mate 1kg</span>
+                                            <span class="product-quantity">5</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CLIENT 2 (1 product - Short card) -->
+                        <div class="client-card"
+                             data-client-name="PANIFICADORA SAN JOSÉ">
+                            <div>
+                                <div class="client-heading">
+                                    <div>
+                                        <h2 class="client-name">
+                                            PANIFICADORA SAN JOSÉ
+                                        </h2>
+                                    </div>
+                                    <span class="client-total">
+                                        Total:
+                                        <span class="client-total-number">7</span>
+                                    </span>
+                                </div>
+                                <div class="products-section">
+                                    <div class="products-header">
+                                        <span>Producto</span>
+                                        <span class="quantity-heading">Cantidad</span>
+                                    </div>
+                                    <div class="product-rows-container">
+                                        <div class="product-item"
+                                             data-product-name="Levadura Seca Instantánea 500g">
+                                            <span class="product-name">
+                                                Levadura Seca Instantánea
+                                                500g
+                                            </span>
+                                            <span class="product-quantity">7</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CLIENT 3 (3 products) -->
+                        <div class="client-card"
+                             data-client-name="COMERCIAL DEL VALLE">
+                            <div>
+                                <div class="client-heading">
+                                    <div>
+                                        <h2 class="client-name">
+                                            COMERCIAL DEL VALLE
+                                        </h2>
+                                    </div>
+                                    <span class="client-total">
+                                        Total:
+                                        <span class="client-total-number">20</span>
+                                    </span>
+                                </div>
+                                <div class="products-section">
+                                    <div class="products-header">
+                                        <span>Producto</span>
+                                        <span class="quantity-heading">Cantidad</span>
+                                    </div>
+                                    <div class="product-rows-container">
+                                        <div class="product-item"
+                                             data-product-name="Aceite de Oliva Extra Virgen 500ml">
+                                            <span class="product-name">
+                                                Aceite de Oliva Extra
+                                                Virgen 500ml
+                                            </span>
+                                            <span class="product-quantity">5</span>
+                                        </div>
+                                        <div class="product-item"
+                                             data-product-name="Café Tostado en Granos 500g">
+                                            <span class="product-name">
+                                                Café Tostado en Granos
+                                                500g
+                                            </span>
+                                            <span class="product-quantity">7</span>
+                                        </div>
+                                        <div class="product-item"
+                                             data-product-name="Pasta Seca Spaghetti 500g">
+                                            <span class="product-name">
+                                                Pasta Seca Spaghetti
+                                                500g
+                                            </span>
+                                            <span class="product-quantity">8</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CLIENT 4 (5 products - Medium card) -->
+                        <div class="client-card"
+                             data-client-name="HIPERMERCADO LA ESTRELLA">
+                            <div>
+                                <div class="client-heading">
+                                    <div>
+                                        <h2 class="client-name">
+                                            HIPERMERCADO LA ESTRELLA
+                                        </h2>
+                                    </div>
+                                    <span class="client-total">
+                                        Total:
+                                        <span class="client-total-number">38</span>
+                                    </span>
+                                </div>
+                                <div class="products-section">
+                                    <div class="products-header">
+                                        <span>Producto</span>
+                                        <span class="quantity-heading">Cantidad</span>
+                                    </div>
+                                    <div class="product-rows-container">
+                                        <div class="product-item"
+                                             data-product-name="Arroz Doble Carolina 1kg">
+                                            <span class="product-name">
+                                                Arroz Doble Carolina
+                                                1kg
+                                            </span>
+                                            <span class="product-quantity">12</span>
+                                        </div>
+                                        <div class="product-item"
+                                             data-product-name="Atún en Aceite Desmenuzado 170g">
+                                            <span class="product-name">
+                                                Atún en Aceite Desmenuzado
+                                                170g
+                                            </span>
+                                            <span class="product-quantity">8</span>
+                                        </div>
+                                        <div class="product-item"
+                                             data-product-name="Mayonesa Doypack 500g">
+                                            <span class="product-name">
+                                                Mayonesa Doypack
+                                                500g
+                                            </span>
+                                            <span class="product-quantity">6</span>
+                                        </div>
+                                        <div class="product-item"
+                                             data-product-name="Lentejas Seleccionadas 400g">
+                                            <span class="product-name">
+                                                Lentejas Seleccionadas
+                                                400g
+                                            </span>
+                                            <span class="product-quantity">7</span>
+                                        </div>
+                                        <div class="product-item"
+                                             data-product-name="Mermelada de Frutilla 454g">
+                                            <span class="product-name">
+                                                Mermelada de Frutilla
+                                                454g
+                                            </span>
+                                            <span class="product-quantity">5</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CLIENT 5 (2 products) -->
+                        <div class="client-card"
+                             data-client-name="SUPERMERCADOS CENTRAL">
+                            <div>
+                                <div class="client-heading">
+                                    <div>
+                                        <h2 class="client-name">
+                                            SUPERMERCADOS CENTRAL
+                                        </h2>
+                                    </div>
+                                    <span class="client-total">
+                                        Total:
+                                        <span class="client-total-number">13</span>
+                                    </span>
+                                </div>
+                                <div class="products-section">
+                                    <div class="products-header">
+                                        <span>Producto</span>
+                                        <span class="quantity-heading">Cantidad</span>
+                                    </div>
+                                    <div class="product-rows-container">
+                                        <div class="product-item"
+                                             data-product-name="Azúcar Blanco Refinado 1kg">
+                                            <span class="product-name">
+                                                Azúcar Blanco Refinado
+                                                1kg
+                                            </span>
+                                            <span class="product-quantity">12</span>
+                                        </div>
+                                        <div class="product-item"
+                                             data-product-name="Galletitas Saladas Pack x3">
+                                            <span class="product-name">
+                                                Galletitas Saladas Pack
+                                                x3
+                                            </span>
+                                            <span class="product-quantity">1</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CLIENT 6 (3 products) -->
+                        <div class="client-card"
+                             data-client-name="ALMACÉN LOS PINOS">
+                            <div>
+                                <div class="client-heading">
+                                    <div>
+                                        <h2 class="client-name">
+                                            ALMACÉN LOS PINOS
+                                        </h2>
+                                    </div>
+                                    <span class="client-total">
+                                        Total:
+                                        <span class="client-total-number">19</span>
+                                    </span>
+                                </div>
+                                <div class="products-section">
+                                    <div class="products-header">
+                                        <span>Producto</span>
+                                        <span class="quantity-heading">Cantidad</span>
+                                    </div>
+                                    <div class="product-rows-container">
+                                        <div class="product-item"
+                                             data-product-name="Tomate Triturado Lata 400g">
+                                            <span class="product-name">
+                                                Tomate Triturado Lata
+                                                400g
+                                            </span>
+                                            <span class="product-quantity">9</span>
+                                        </div>
+                                        <div class="product-item"
+                                             data-product-name="Leche Entera UHT 1L">
+                                            <span class="product-name">Leche Entera UHT 1L</span>
+                                            <span class="product-quantity">6</span>
+                                        </div>
+                                        <div class="product-item"
+                                             data-product-name="Arroz Integral Grano Largo 1kg">
+                                            <span class="product-name">
+                                                Arroz Integral Grano Largo
+                                                1kg
+                                            </span>
+                                            <span class="product-quantity">4</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CLIENT 7 (2 products) -->
+                        <div class="client-card"
+                             data-client-name="MINISUPER EL SOL">
+                            <div>
+                                <div class="client-heading">
+                                    <div>
+                                        <h2 class="client-name">
+                                            MINISUPER EL SOL
+                                        </h2>
+                                    </div>
+                                    <span class="client-total">
+                                        Total:
+                                        <span class="client-total-number">15</span>
+                                    </span>
+                                </div>
+                                <div class="products-section">
+                                    <div class="products-header">
+                                        <span>Producto</span>
+                                        <span class="quantity-heading">Cantidad</span>
+                                    </div>
+                                    <div class="product-rows-container">
+                                        <div class="product-item"
+                                             data-product-name="Vinagre de Manzana 500ml">
+                                            <span class="product-name">
+                                                Vinagre de Manzana
+                                                500ml
+                                            </span>
+                                            <span class="product-quantity">5</span>
+                                        </div>
+                                        <div class="product-item"
+                                             data-product-name="Sal Fina Dosificador 500g">
+                                            <span class="product-name">
+                                                Sal Fina Dosificador
+                                                500g
+                                            </span>
+                                            <span class="product-quantity">10</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CLIENT 8 (7 products - Long card) -->
+                        <div class="client-card"
+                             data-client-name="AUTOSERVICIO BELGRANO">
+                            <div>
+                                <div class="client-heading">
+                                    <div>
+                                        <h2 class="client-name">
+                                            AUTOSERVICIO BELGRANO
+                                        </h2>
+                                    </div>
+                                    <span class="client-total">
+                                        Total:
+                                        <span class="client-total-number">32</span>
+                                    </span>
+                                </div>
+                                <div class="products-section">
+                                    <div class="products-header">
+                                        <span>Producto</span>
+                                        <span class="quantity-heading">Cantidad</span>
+                                    </div>
+                                    <div class="product-rows-container">
+                                        <div class="product-item"
+                                             data-product-name="Agua Mineral Sin Gas 2L">
+                                            <span class="product-name">
+                                                Agua Mineral Sin Gas
+                                                2L
+                                            </span>
+                                            <span class="product-quantity">8</span>
+                                        </div>
+                                        <div class="product-item"
+                                             data-product-name="Cacao en Polvo 360g">
+                                            <span class="product-name">Cacao en Polvo 360g</span>
+                                            <span class="product-quantity">4</span>
+                                        </div>
+                                        <div class="product-item"
+                                             data-product-name="Polenta Precocida 500g">
+                                            <span class="product-name">
+                                                Polenta Precocida
+                                                500g
+                                            </span>
+                                            <span class="product-quantity">5</span>
+                                        </div>
+                                        <div class="product-item"
+                                             data-product-name="Té en Saquitos x50">
+                                            <span class="product-name">Té en Saquitos x50</span>
+                                            <span class="product-quantity">3</span>
+                                        </div>
+                                        <div class="product-item"
+                                             data-product-name="Dulce de Leche Colonial 400g">
+                                            <span class="product-name">
+                                                Dulce de Leche Colonial
+                                                400g
+                                            </span>
+                                            <span class="product-quantity">4</span>
+                                        </div>
+                                        <div class="product-item"
+                                             data-product-name="Arvejas en Lata 300g">
+                                            <span class="product-name">
+                                                Arvejas en Lata
+                                                300g
+                                            </span>
+                                            <span class="product-quantity">6</span>
+                                        </div>
+                                        <div class="product-item"
+                                             data-product-name="Salsa Golf Pomo 250g">
+                                            <span class="product-name">
+                                                Salsa Golf Pomo
+                                                250g
+                                            </span>
+                                            <span class="product-quantity">2</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Empty State for Search Filter -->
+                    <div class="no-results hidden"
+                         id="no-results-state">
+                        <div class="empty-icon">
+                            <span class="material-symbols-outlined empty-symbol">search_off</span>
+                        </div>
+                        <h3 class="empty-title">No se encontraron coincidencias</h3>
+                        <p class="empty-description">
+                            No existen clientes ni productos con
+                            ese término en la fecha seleccionada.
+                        </p>
+                        <button class="reset-button"
+                                id="reset-filter-btn">
+                            Limpiar búsqueda
+                        </button>
+                    </div>
+                    <!-- Quick Footer Context / Tip -->
+                    <div class="footer-tip">
+                        <span class="material-symbols-outlined icon-primary">info</span>
+                        <span>
+                            Esta vista agrupa exclusivamente las unidades físicas solicitadas para el armado de pedidos de cada
+                            cliente en la fecha activa.
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</section>
+
+@code {
+    // private List<Pedido> Pedidos = new();
+    // private DateOnly FechaSeleccionada = DateOnly.FromDateTime(DateTime.Now);
+    // private int TotalGlobalProductos = 0;
+    // protected override async Task OnInitializedAsync()
+    // {
+    //     await CargarPedidos();
+    // }
+    // private async Task CargarPedidos()
+    // {
+    //     var response = await Http.GetAsync($"api/Pedido?fecha={FechaSeleccionada.ToString("yyyy-MM-dd")}");
+    //     if (response.IsSuccessStatusCode)
+    //     {
+    //         Pedidos = await response.Content.ReadFromJsonAsync<List<Pedido>>();
+    //         TotalGlobalProductos = Pedidos.Sum(p => p.CantidadTotal);
+    //     }
+    //     else
+    //     {
+    //         // Manejar error de la solicitud
+    //         Console.WriteLine($"Error al obtener los pedidos: {response.ReasonPhrase}");
+    //     }
+    // }
+}

@@ -17,9 +17,9 @@ namespace NonnaSusy.Server.Controllers
         }
 
         [HttpGet] //api/Pedido
-        public async Task<ActionResult<List<Pedido>>> GetFull()
+        public async Task<ActionResult<List<Pedido>>> GetFull(DateOnly fecha)
         {
-            var lista = await repositorio.SelectListaPedidos();
+            var lista = await repositorio.SelectListaPedidos(fecha);
             if (lista == null)
             {
                 return NotFound("No se encontro elementos de la lista, VERIFICAR.");
