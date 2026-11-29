@@ -32,7 +32,7 @@ namespace NonnaSusy.Server.Controllers
             return Ok(lista);
         }
 
-        [HttpGet("$productos-pedidos-{fecha}")]
+        [HttpGet("productos-pedidos-totales")]
         public async Task<ActionResult<List<ProductoPedidoDTO>>> GetProductosPedidos(DateOnly fecha)
         {
             var resultado = await repositorio.SelectTotalesProductosPedidos(fecha);

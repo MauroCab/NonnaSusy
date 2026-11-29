@@ -4,7 +4,7 @@
     {
         Task<HttpRespuesta<T>> Get<T>(string url);
 
-        Task<HttpRespuesta<T>> GetTotalProductosPedidos<T>(DateTime fecha);
+        Task<HttpRespuesta<T>> GetTotalProductosPedidos<T>(DateOnly fecha);
         Task<HttpRespuesta<object>> Post<T>(string url, T entidad);
     }
 }

@@ -22,7 +22,7 @@
           <section class="orders-card" aria-label="Listado de productos pedidos">
             <div class="table-toolbar">
                 <div class="product-count"> 
-                    <span>Total de productos pedidas:</span><span class="product-count-value">6</span>
+                    <span>Total de productos pedidos:</span><span class="product-count-value">@TotalGlobalProductos</span>
                 </div>
                 <div class="date-filter">
                     <label for="fecha-pedidos">Fecha:</label>
@@ -72,7 +72,9 @@
 @code {
     private List<ProductoPedidoDTO> ProductosPedidos = new();
 
-    private DateTime FechaSeleccionada = DateTime.Today + TimeSpan.FromDays(1);
+    private int TotalGlobalProductos = 0;
+    private DateOnly FechaSeleccionada = DateOnly.FromDateTime(DateTime.Today + TimeSpan.FromDays(1));
+
     private async Task CargarProductosPedidos()
     {
         
@@ -81,6 +83,7 @@
         if (!respuesta.Error)
         {
             ProductosPedidos = respuesta.Respuesta ?? new();
+            TotalGlobalProductos = ProductosPedidos.Sum(p => p.CantidadTotal);
         }
     }
 }

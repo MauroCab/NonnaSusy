@@ -28,10 +28,10 @@ namespace NonnaSusy.Services.HttpServices
             }
         }
 
-        public async Task<HttpRespuesta<T>> GetTotalProductosPedidos<T>(DateTime fecha)
+        public async Task<HttpRespuesta<T>> GetTotalProductosPedidos<T>(DateOnly fecha)
         {
             var stringFecha = fecha.ToString("yyyy-MM-dd");
-            var response = await http.GetAsync($"api/Pedidos/$productos-pedidos-{fecha}");
+            var response = await http.GetAsync($"api/Pedidos/productos-pedidos-totales?fecha={stringFecha}");
             if (response.IsSuccessStatusCode)
             {
                 var respuesta = await DesSerializar<T>(response);
