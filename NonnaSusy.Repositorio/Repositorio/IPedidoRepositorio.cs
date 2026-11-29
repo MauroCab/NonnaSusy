@@ -6,7 +6,7 @@ namespace NonnaSusy.Repositorio.Repositorio
     public interface IPedidoRepositorio : IRepositorio<Pedido>
     {
         Task<int> InsertarPedido(Pedido pedido, List<Renglon> renglones);
-        Task<List<GetPedidoDTO>> SelectListaPedidos();
+        Task<List<GetPedidoDTO>> SelectListaPedidos(DateOnly fecha);
         Task<List<ProductoPedidoDTO>> SelectTotalesProductosPedidos(DateOnly fecha);
     }
 }

@@ -48,12 +48,13 @@ namespace NonnaSusy.Repositorio.Repositorio
             }
         }
 
-        public async Task<List<GetPedidoDTO>> SelectListaPedidos()
+        public async Task<List<GetPedidoDTO>> SelectListaPedidos(DateOnly fecha)
         {
             var pedidos = await context.Pedidos
                     .Include(p => p.Cliente)
                     .Include(p => p.Renglones)
                             .ThenInclude(r => r.Producto)
+                    .Where(p => p.FechaPedido == fecha)
                     .ToListAsync();
 
             return pedidos.Select(p => new GetPedidoDTO
