@@ -1,5 +1,6 @@
 ﻿@page "/ListaPedidos"
 @using NonnaSusy.DB.Data.Entities
+@using NonnaSusy.Shared.DTO
 @rendermode InteractiveAuto
 
 <section>
@@ -58,92 +59,65 @@
 
                         <!-- Clients Group List -->
                     <div class="clients-grid" id="clients-container">
-                            <!-- CLIENT 1 (8 products) -->
-                        <div class="client-card"
-                            data-client-name="DISTRIBUIDORA NORTE S.A.">
-                            <div>
-                                <div class="client-heading">
-                                    <div>
-                                        <h2 class="client-name">
-                                                DISTRIBUIDORA NORTE S.A.
-                                        </h2>
-                                    </div>
-                                    <span class="client-total">
+
+                        @foreach (var pedido in Pedidos)
+                        {
+                            <div class="client-card" data-client-name="@pedido.NombreCliente">
+                                <div>
+                                    <div class="client-heading">
+                                        <div>
+                                            <h2 class="client-name">
+                                                @pedido.NombreCliente
+                                            </h2>
+                                        </div>
+
+                                        <span class="client-total">
                                             Total:
-                                            <span class="client-total-number">64</span>
-                                    </span>
-                                </div>
-                                <div class="products-section">
-                                    <div class="products-header">
-                                        <span>Producto</span>
-                                        <span class="quantity-heading">Cantidad</span>
+                                            <span class="client-total-number">
+                                                @(pedido.RenglonesDTO.Sum(r => r.Cantidad))
+                                            </span>
+                                        </span>
                                     </div>
-                                    <div class="product-rows-container">
-                                        <div class="product-item"
-                                                data-product-name="Aceite de Girasol 1.5L">
-                                            <span class="product-name">
-                                                Aceite de Girasol
-                                                1.5L
-                                            </span>
-                                            <span class="product-quantity">6</span>
+
+                                    <div class="products-section">
+                                        <div class="products-header">
+                                            <span>Producto</span>
+                                            <span class="quantity-heading">Cantidad</span>
                                         </div>
-                                        <div class="product-item"
-                                                data-product-name="Harina de Trigo 000 1kg">
-                                            <span class="product-name">
-                                                Harina de Trigo 000
-                                                1kg
-                                            </span>
-                                            <span class="product-quantity">12</span>
-                                        </div>
-                                        <div class="product-item"
-                                                data-product-name="Azúcar Blanco 1kg">
-                                            <span class="product-name">Azúcar Blanco 1kg</span>
-                                            <span class="product-quantity">10</span>
-                                        </div>
-                                        <div class="product-item"
-                                                data-product-name="Fideos Tallarín 500g">
-                                            <span class="product-name">
-                                                Fideos Tallarín
-                                                500g
-                                            </span>
-                                            <span class="product-quantity">8</span>
-                                        </div>
-                                        <div class="product-item"
-                                                data-product-name="Puré de Tomate 520g">
-                                            <span class="product-name">Puré de Tomate 520g</span>
-                                            <span class="product-quantity">14</span>
-                                        </div>
-                                        <div class="product-item"
-                                                data-product-name="Galletitas Dulces 150g">
-                                            <span class="product-name">
-                                                Galletitas Dulces
-                                                150g
-                                            </span>
-                                            <span class="product-quantity">5</span>
-                                        </div>
-                                        <div class="product-item"
-                                                data-product-name="Café Molido 250g">
-                                            <span class="product-name">Café Molido 250g</span>
-                                            <span class="product-quantity">4</span>
-                                        </div>
-                                        <div class="product-item"
-                                                data-product-name="Yerba Mate 1kg">
-                                            <span class="product-name">Yerba Mate 1kg</span>
-                                            <span class="product-quantity">5</span>
+
+                                        <div class="product-rows-container">
+
+                                            @foreach (var renglon in pedido.RenglonesDTO)
+                                            {
+                                                <div class="product-item"
+                                                     data-product-name="@renglon.ProductoNombre">
+
+                                                    <span class="product-name">
+                                                        @renglon.ProductoNombre
+                                                    </span>
+
+                                                    <span class="product-quantity">
+                                                        @renglon.Cantidad
+                                                    </span>
+                                                </div>
+                                            }
+
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        <!-- Quick Footer Context / Tip -->
-                        <div class="footer-tip">
-                            <span class="material-symbols-outlined icon-primary">info</span>
-                            <span>
-                                Esta vista agrupa exclusivamente las unidades físicas solicitadas para el armado de pedidos de cada
-                                cliente en la fecha activa.
-                            </span>
-                        </div>
+                        }
+
                     </div>
-                </div>
+
+                    <!-- Footer fuera del foreach -->
+                    <div class="footer-tip">
+                        <span class="material-symbols-outlined icon-primary">info</span>
+                        <span>
+                            Esta vista agrupa exclusivamente las unidades físicas solicitadas
+                            para el armado de pedidos de cada cliente en la fecha activa.
+                        </span>
+                    </div>
                 </div>
             </div>
         </main>
@@ -153,7 +127,7 @@
 
 @code {
 
-    // private List<Pedido> Pedidos = new();
+    private List<GetPedidoDTO> Pedidos = new();
     
     private DateOnly FechaSeleccionada = DateOnly.FromDateTime(DateTime.Today + TimeSpan.FromDays(1));
     // private int TotalGlobalProductos = 0;
