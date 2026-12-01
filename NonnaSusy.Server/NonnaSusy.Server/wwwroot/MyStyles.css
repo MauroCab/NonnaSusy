@@ -28,6 +28,7 @@
     --on-tertiary-fixed-variant: #3f4850;
     --error: #ba1a1a;
     --error-container: #ffdad6;
+    --shadow: 0 2px 8px rgba(25, 28, 30, .06);
     --spacing-xs: 4px;
     --spacing-sm: 8px;
     --spacing-md: 16px;
@@ -648,6 +649,60 @@ button {
     line-height: 20px;
 }
 
+.page-productos-totales .date-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+    background: var(--surface-container-low);
+    border-radius: 12px
+}
+
+.page-productos-totales .date-label {
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap
+}
+
+.page-productos-totales .date-controls {
+    padding: 4px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: var(--shadow)
+}
+
+.page-productos-totales .date-nav-button {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--surface-variant);
+    &:hover {
+        background: var(--surface-container-high)
+    }
+}
+
+
+
+.page-productos-totales .date-input {
+    min-width: 140px;
+    padding: 5px 8px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font: 13px 'JetBrains Mono', monospace
+}
+
+.page-productos-totales .save-button {
+    border: 0;
+    border-radius: 7px;
+    padding: 7px 10px;
+    background: var(--secondary-container);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700
+}
 .page-productos-totales .orders-card {
     display: flex;
     flex-direction: column;
@@ -929,27 +984,34 @@ button {
     }
 }
 
-@media (max-width: 480px) {
-    .page-productos-totales .search-box input {
-        width: min(52vw, 220px);
+@media(min-width:640px) {
+    .date-filter {
+        flex-direction: row;
+        align-items: center
     }
 
-    .page-productos-totales .topbar-actions {
-        gap: 12px;
-    }
+    @media (max-width: 480px) {
+        .page-productos-totales .search-box input {
+            width: min(52vw, 220px);
+        }
 
-    .page-productos-totales .table-toolbar {
-        align-items: flex-start;
-        flex-direction: column;
-    }
+        .page-productos-totales .topbar-actions {
+            gap: 12px;
+        }
 
-    .page-productos-totales .table-search {
-        max-width: none;
-    }
+        .page-productos-totales .table-toolbar {
+            align-items: flex-start;
+            flex-direction: column;
+        }
 
-    .page-productos-totales .orders-table th,
-    .page-productos-totales .orders-table td {
-        padding-right: 16px;
-        padding-left: 16px;
+        .page-productos-totales .table-search {
+            max-width: none;
+        }
+
+        .page-productos-totales .orders-table th,
+        .page-productos-totales .orders-table td {
+            padding-right: 16px;
+            padding-left: 16px;
+        }
     }
 }

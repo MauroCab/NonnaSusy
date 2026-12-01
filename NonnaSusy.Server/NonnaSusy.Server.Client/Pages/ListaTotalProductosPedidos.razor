@@ -25,13 +25,21 @@
                     <span>Total de productos pedidos:</span><span class="product-count-value">@TotalGlobalProductos</span>
                 </div>
                 <div class="date-filter">
-                    <label for="fecha-pedidos">Fecha:</label>
-                    <input type="date"
-                            id="fecha-pedidos"
-                            @bind="FechaSeleccionada"/>
-                    <button class="save-button" type="button" @onclick="CargarProductosPedidos">
-                        <span>Consultar fecha</span>
-                    </button>
+                    <div class="date-controls">
+                        <button class="date-nav-button"
+                                id="prev-day-btn" title="Día anterior">
+                            <span class="material-symbols-outlined icon-small">chevron_left</span>
+                        </button>
+                        <input class="date-input"
+                                id="order-date-picker" type="date" @bind="FechaSeleccionada">
+                        <button class="date-nav-button"
+                                id="next-day-btn" title="Día siguiente">
+                            <span class="material-symbols-outlined icon-small">chevron_right</span>
+                        </button>
+                        <button class="save-button" type="button" @onclick="CargarProductosPedidos">
+                            <span>Consultar fecha</span>
+                        </button>
+                    </div>
                 </div>
             </div>
             <div class="table-scroll">

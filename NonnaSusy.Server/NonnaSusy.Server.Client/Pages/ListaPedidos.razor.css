@@ -1,18 +1,17 @@
-/* CSS for ListaPedidos component */
 :root {
-    --blue: #003d9b;
-    --bg: #f8f9fb;
+    --primary: #003d9b;
+    --background: #f8f9fb;
     --surface: #fff;
-    --low: #f3f4f6;
-    --high: #e7e8ea;
-    --secondary: #d4e0f8;
+    --surface-container-low: #f3f4f6;
+    --surface-container-high: #e7e8ea;
+    --secondary-container: #d4e0f8;
     --text: #191c1e;
-    --muted: #434654;
-    --border: #e1e2e4;
+    --on-surface-variant: #434654;
+    --outline: #e1e2e4;
     --shadow: 0 2px 8px rgba(25, 28, 30, .06);
     font-family: Inter, sans-serif;
     color: var(--text);
-    background: var(--bg)
+    background: var(--background)
 }
 
 * {
@@ -26,7 +25,7 @@ body {
 }
 
 body {
-    background: var(--bg);
+    background: var(--background);
     font-size: 14px;
     line-height: 1.45
 }
@@ -64,7 +63,7 @@ button {
     flex-direction: column;
     justify-content: space-between;
     gap: 16px;
-    background: var(--surface);
+    background: var(--on-primary);
     padding: 24px;
     border-radius: 12px;
     box-shadow: var(--shadow)
@@ -91,7 +90,7 @@ button {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--blue)
+    background: var(--primary)
 }
 
 .eyebrow-text,
@@ -100,7 +99,7 @@ button {
     font-weight: 600;
     letter-spacing: .08em;
     text-transform: uppercase;
-    color: var(--muted)
+    color: var(--on-surface-variant)
 }
 
 .page-title {
@@ -114,7 +113,7 @@ button {
 .page-description,
 .stat-suffix {
     margin: 0;
-    color: var(--muted);
+    color: var(--on-surface-variant);
     font-size: 13px
 }
 
@@ -131,13 +130,13 @@ button {
 
 .primary-number,
 .client-total-number {
-    color: var(--blue)
+    color: var(--primary)
 }
 
 .stat-divider {
     height: 40px;
     width: 1px;
-    background: var(--border)
+    background: var(--surface-variant)
 }
 
 .date-filter {
@@ -145,7 +144,7 @@ button {
     flex-direction: column;
     gap: 8px;
     padding: 8px;
-    background: var(--low);
+    background: var(--surface-container-low);
     border-radius: 12px
 }
 
@@ -168,11 +167,11 @@ button {
     border: 0;
     border-radius: 8px;
     background: transparent;
-    color: var(--muted)
+    color: var(--surface-variant)
 }
 
     .date-nav-button:hover {
-        background: var(--high)
+        background: var(--surface-container-high)
     }
 
 .date-input {
@@ -188,8 +187,8 @@ button {
     border: 0;
     border-radius: 7px;
     padding: 7px 10px;
-    background: var(--secondary);
-    color: var(--blue);
+    background: var(--secondary-container);
+    color: var(--primary);
     font-size: 12px;
     font-weight: 700
 }
@@ -207,11 +206,11 @@ button {
     gap: 10px;
     width: min(100%, 460px);
     padding: 10px 14px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--surface-variant);
     border-radius: 10px;
     background: #fff;
     box-shadow: var(--shadow);
-    color: var(--muted)
+    color: var(--on-surface-variant)
 }
 
     .search-control input {
@@ -229,7 +228,7 @@ button {
 }
 
 .client-count {
-    color: var(--muted);
+    color: var(--on-surface-variant);
     font-size: 12px;
     font-weight: 600
 }
@@ -278,8 +277,8 @@ button {
     flex-shrink: 0;
     padding: 5px 12px;
     border-radius: 999px;
-    background: var(--secondary);
-    color: #576377;
+    background: var(--secondary-container);
+    color: var(--on-secondary-container);
     font-size: 12px;
     font-weight: 700;
     white-space: nowrap
@@ -300,7 +299,7 @@ button {
     display: flex;
     justify-content: space-between;
     padding: 0 4px 8px;
-    color: var(--muted);
+    color: var(--on-surface-variant);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: .08em;
@@ -322,7 +321,7 @@ button {
 }
 
     .product-item:hover {
-        background: var(--low)
+        background: var(--surface-container-low)
     }
 
 .product-name {
@@ -339,57 +338,13 @@ button {
     padding: 4px 12px;
     border-radius: 8px;
     background: rgba(212, 224, 248, .6);
-    color: var(--blue);
+    color: var(--primary);
     font: 700 20px/26px 'JetBrains Mono', monospace;
     text-align: center;
     white-space: nowrap;
     box-shadow: var(--shadow)
 }
 
-.no-results {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 32px;
-    border-radius: 12px;
-    background: #fff;
-    text-align: center;
-    box-shadow: var(--shadow)
-}
-
-.empty-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    margin-bottom: 8px;
-    border-radius: 50%;
-    background: var(--high);
-    color: #737685
-}
-
-.empty-title {
-    margin: 0 0 4px;
-    font-size: 18px
-}
-
-.empty-description {
-    max-width: 360px;
-    margin: 0;
-    color: var(--muted)
-}
-
-.reset-button {
-    margin-top: 16px;
-    padding: 8px 14px;
-    border: 0;
-    border-radius: 9px;
-    background: var(--high);
-    font-size: 12px;
-    font-weight: 700
-}
 
 .footer-tip {
     display: flex;
@@ -397,8 +352,8 @@ button {
     gap: 10px;
     padding: 16px 24px;
     border-radius: 10px;
-    background: var(--low);
-    color: var(--muted);
+    background: var(--surface-container-low);
+    color: var(--on-surface-variant);
     font-size: 13px
 }
 
@@ -417,7 +372,7 @@ button {
 }
 
 .icon-primary {
-    color: var(--blue);
+    color: var(--primary);
     font-size: 20px
 }
 
