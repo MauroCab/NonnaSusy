@@ -85,7 +85,6 @@
 
     private async Task ObtenerProductosPedidos()
     {
-        
         var respuesta = await http.GetTotalProductosPedidos<List<ProductoPedidoDTO>>(FechaSeleccionada);
 
         if (!respuesta.Error)

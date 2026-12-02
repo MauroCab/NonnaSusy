@@ -27,14 +27,14 @@
                                         Totales
                                     </span>
                                     <div class="stat-value-row">
-                                        <span class="stat-number primary-number">208</span><span class="page-description">unidades</span>
+                                        <span class="stat-number primary-number">@TotalGlobalProductos</span><span class="page-description">unidades</span>
                                     </div>
                                 </div>
                                 <div class="stat-divider"></div>
                                 <div class="stat-block">
                                     <span class="eyebrow-text">Clientes</span>
                                     <div class="stat-value-row">
-                                        <span class="stat-number">8</span><span class="page-description">activos</span>
+                                        <span class="stat-number">@TotalGlobalClientes</span><span class="page-description">activos</span>
                                     </div>
                                 </div>
                             </div>
@@ -57,6 +57,8 @@
                                         id="next-day-btn" title="Día siguiente">
                                     <span class="material-symbols-outlined icon-small">chevron_right</span>
                                 </button>
+                                
+                                <button class="save-button" type="button" @onclick="ObtenerPedidos">Obtener Pedidos</button>
                             </div>
                         </div>
                     </div>
@@ -132,22 +134,23 @@
 @code {
 
     private List<GetPedidoDTO> Pedidos = new();
-    
+    private int TotalGlobalProductos = 0;
+    private int TotalGlobalClientes = 0;
     private DateOnly FechaSeleccionada = DateOnly.FromDateTime(DateTime.Today + TimeSpan.FromDays(1));
 
-    // private async Task ObtenerPedidos()
-    // {
+    private async Task ObtenerPedidos()
+    {
+        var respuesta = await http.GetPedidos<List<GetPedidoDTO>>(FechaSeleccionada);
+        if (!respuesta.Error)
+        {
+            Pedidos = respuesta.Respuesta ?? new();
 
-    //    // var response = await http.GetAsync(")}");
-    //    // 7if (response.IsSuccessStatusCode)
-    //     {
-    //         Pedidos = await response.Respuesta.ReadFromJsonAsync<List<Pedido>>();
-    //        // TotalGlobalProductos = Pedidos.Sum(p => p.CantidadTotal);
-    //     }
-    //     else
-    //     {
-    //         // Manejar error de la solicitud
-    //         Console.WriteLine($"Error al obtener los pedidos: {response.ReasonPhrase}");
-    //     }
-    // }
+            TotalGlobalProductos = Pedidos.Sum(p => p.RenglonesDTO.Sum(r => r.Cantidad));
+            TotalGlobalClientes = Pedidos.Count;
+        }
+        else
+        {
+            // Manejar error de la solicitud
+        }
+    }
 }

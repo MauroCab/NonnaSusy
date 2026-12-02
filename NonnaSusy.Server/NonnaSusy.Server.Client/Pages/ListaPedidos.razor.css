@@ -183,7 +183,7 @@ button {
     font: 13px 'JetBrains Mono', monospace
 }
 
-.today-button {
+.save-button {
     border: 0;
     border-radius: 7px;
     padding: 7px 10px;
@@ -370,6 +370,7 @@ button {
     -webkit-font-feature-settings: 'liga';
     -webkit-font-smoothing: antialiased
 }
+
 
 .icon-primary {
     color: var(--primary);
