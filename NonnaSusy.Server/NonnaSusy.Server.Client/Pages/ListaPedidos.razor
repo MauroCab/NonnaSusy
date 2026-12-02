@@ -1,7 +1,11 @@
 ﻿@page "/ListaPedidos"
 @using NonnaSusy.DB.Data.Entities
 @using NonnaSusy.Shared.DTO
+@using NonnaSusy.Services.HttpServices
 @rendermode InteractiveAuto
+
+@inject IHttpServicio http
+
 
 <section>
     <div class="page-shell">
@@ -130,18 +134,15 @@
     private List<GetPedidoDTO> Pedidos = new();
     
     private DateOnly FechaSeleccionada = DateOnly.FromDateTime(DateTime.Today + TimeSpan.FromDays(1));
-    // private int TotalGlobalProductos = 0;
-    // protected override async Task OnInitializedAsync()
+
+    // private async Task ObtenerPedidos()
     // {
-    //     await CargarPedidos();
-    // }
-    // private async Task CargarPedidos()
-    // {
-    //     var response = await Http.GetAsync($"api/Pedido?fecha={FechaSeleccionada.ToString("yyyy-MM-dd")}");
-    //     if (response.IsSuccessStatusCode)
+
+    //    // var response = await http.GetAsync(")}");
+    //    // 7if (response.IsSuccessStatusCode)
     //     {
-    //         Pedidos = await response.Content.ReadFromJsonAsync<List<Pedido>>();
-    //         TotalGlobalProductos = Pedidos.Sum(p => p.CantidadTotal);
+    //         Pedidos = await response.Respuesta.ReadFromJsonAsync<List<Pedido>>();
+    //        // TotalGlobalProductos = Pedidos.Sum(p => p.CantidadTotal);
     //     }
     //     else
     //     {

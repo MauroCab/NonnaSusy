@@ -36,7 +36,7 @@
                                 id="next-day-btn" title="Día siguiente">
                             <span class="material-symbols-outlined icon-small">chevron_right</span>
                         </button>
-                        <button class="save-button" type="button" @onclick="CargarProductosPedidos">
+                        <button class="save-button" type="button" @onclick="ObtenerProductosPedidos">
                             <span>Consultar fecha</span>
                         </button>
                     </div>
@@ -83,7 +83,7 @@
     private int TotalGlobalProductos = 0;
     private DateOnly FechaSeleccionada = DateOnly.FromDateTime(DateTime.Today + TimeSpan.FromDays(1));
 
-    private async Task CargarProductosPedidos()
+    private async Task ObtenerProductosPedidos()
     {
         
         var respuesta = await http.GetTotalProductosPedidos<List<ProductoPedidoDTO>>(FechaSeleccionada);
