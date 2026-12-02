@@ -17,7 +17,7 @@ namespace NonnaSusy.DB.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.9")
+                .HasAnnotation("ProductVersion", "10.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -70,6 +70,9 @@ namespace NonnaSusy.DB.Migrations
                     b.HasIndex("ClienteID");
 
                     b.HasIndex("FechaPedido");
+
+                    b.HasIndex("ClienteID", "FechaPedido")
+                        .IsUnique();
 
                     b.ToTable("Pedidos");
                 });

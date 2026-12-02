@@ -23,21 +23,69 @@ namespace NonnaSusy.Repositorio.Repositorio
             {
                 try
                 {
-                    context.Pedidos.Add(pedido);
+                    // Agrupar productos repetidos dentro de la misma solicitud.
+                    var renglonesAgrupados = renglones
+                        .GroupBy(r => r.ProductoID)
+                        .Select(g => new Renglon
+                        {
+                            ProductoID = g.Key,
+                            Cantidad = g.Sum(r => r.Cantidad)
+                        })
+                        .ToList();
 
-                    await context.SaveChangesAsync();
+                    var pedidoExistente = await context.Pedidos
+                                        .Include(p => p.Renglones)
+                                        .FirstOrDefaultAsync(p =>
+                                            p.ClienteID == pedido.ClienteID &&
+                                            p.FechaPedido == pedido.FechaPedido);
 
-                    foreach (var renglon in renglones)
+                    if (pedidoExistente != null)
                     {
-                        renglon.PedidoID = pedido.ID;
-                        context.Renglones.Add(renglon);
+                        // El pedido existe: actualizar sus renglones.
+                        foreach (var renglonNuevo in renglonesAgrupados)
+                        {
+                            var renglonExistente = pedidoExistente.Renglones
+                                .FirstOrDefault(r => r.ProductoID == renglonNuevo.ProductoID);
+
+                            if (renglonExistente != null)
+                            {
+                                // El producto ya estaba: sumar cantidades.
+                                renglonExistente.Cantidad += renglonNuevo.Cantidad;
+                            }
+                            else
+                            {
+                                // El producto no estaba: agregar un nuevo renglón.
+                                renglonNuevo.PedidoID = pedidoExistente.ID;
+                                pedidoExistente.Renglones.Add(renglonNuevo);
+                            }
+                        }
+
+                        await context.SaveChangesAsync();
+
+                        await transaction.CommitAsync();
+
+                        return pedidoExistente.ID;
                     }
+                    else
+                    {
+                        #region Insertar Pedido y luego Renglones
+                        context.Pedidos.Add(pedido);
 
-                    await context.SaveChangesAsync();
+                        await context.SaveChangesAsync();
 
-                    await transaction.CommitAsync();
+                        foreach (var renglon in renglones)
+                        {
+                            renglon.PedidoID = pedido.ID;
+                            context.Renglones.Add(renglon);
+                        }
 
-                    return pedido.ID;
+                        await context.SaveChangesAsync();
+
+                        await transaction.CommitAsync();
+
+                        return pedido.ID;
+                        #endregion
+                    }
 
                 }
                 catch

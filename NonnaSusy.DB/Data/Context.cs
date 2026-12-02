@@ -53,6 +53,8 @@ namespace NonnaSusy.DB.Data
 
                 entity.HasIndex(p => p.FechaPedido);
                 entity.HasIndex(p => p.ClienteID);
+                entity.HasIndex(p => new { p.ClienteID, p.FechaPedido })
+                        .IsUnique();
             });
 
             modelBuilder.Entity<PrecioProductoPorCliente>(entity =>
