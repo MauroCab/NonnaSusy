@@ -47,16 +47,9 @@
                                         for="order-date-picker">Fecha de pedidos:</label>
                             </div>
                             <div class="date-controls">
-                                <button class="date-nav-button"
-                                        id="prev-day-btn" title="Día anterior">
-                                    <span class="material-symbols-outlined icon-small">chevron_left</span>
-                                </button>
                                 <input class="date-input"
                                         id="order-date-picker" type="date" @bind="FechaSeleccionada">
-                                <button class="date-nav-button"
-                                        id="next-day-btn" title="Día siguiente">
-                                    <span class="material-symbols-outlined icon-small">chevron_right</span>
-                                </button>
+                                
                                 
                                 <button class="save-button" type="button" @onclick="ObtenerPedidos">Obtener Pedidos</button>
                             </div>
@@ -65,54 +58,79 @@
 
                         <!-- Clients Group List -->
                     <div class="clients-grid" id="clients-container">
-
-                        @foreach (var pedido in Pedidos)
+                        @if (!BusquedaPedidosRealizada)
                         {
-                            <div class="client-card" data-client-name="@pedido.NombreCliente">
-                                <div>
-                                    <div class="client-heading">
-                                        <div>
-                                            <h2 class="client-name">
-                                                @pedido.NombreCliente
-                                            </h2>
-                                        </div>
+                            <p class="mensaje-info">
+                                Realizá una búsqueda para mostrar los pedidos.
+                            </p>
+                        }
+                        else if (BuscandoPedidos)
+                        {
+                            <p class="mensaje-cargando">
+                                Buscando pedidos...
+                            </p>
+                        }
+                        else if (ErrorPedidos != null)
+                        {
+                            <p class="mensaje-error">@ErrorPedidos</p>
+                        }
+                        else if (Pedidos.Count == 0)
+                        {
+                            <p class="mensaje-vacio">
+                                No se encontraron pedidos para esta fecha.
+                            </p>
+                        }
+                        else
+                        {
+                            @foreach (var pedido in Pedidos)
+                            {
+                                <div class="client-card" data-client-name="@pedido.NombreCliente">
+                                    <div>
+                                        <div class="client-heading">
+                                            <div>
+                                                <h2 class="client-name">
+                                                    @pedido.NombreCliente
+                                                </h2>
+                                            </div>
 
-                                        <span class="client-total">
-                                            Total:
-                                            <span class="client-total-number">
-                                                @(pedido.RenglonesDTO.Sum(r => r.Cantidad))
+                                            <span class="client-total">
+                                                Total:
+                                                <span class="client-total-number">
+                                                    @(pedido.RenglonesDTO.Sum(r => r.Cantidad))
+                                                </span>
                                             </span>
-                                        </span>
-                                    </div>
-
-                                    <div class="products-section">
-                                        <div class="products-header">
-                                            <span>Producto</span>
-                                            <span class="quantity-heading">Cantidad</span>
                                         </div>
 
-                                        <div class="product-rows-container">
+                                        <div class="products-section">
+                                            <div class="products-header">
+                                                <span>Producto</span>
+                                                <span class="quantity-heading">Cantidad</span>
+                                            </div>
 
-                                            @foreach (var renglon in pedido.RenglonesDTO)
-                                            {
-                                                <div class="product-item"
-                                                     data-product-name="@renglon.ProductoNombre">
+                                            <div class="product-rows-container">
 
-                                                    <span class="product-name">
-                                                        @renglon.ProductoNombre
-                                                    </span>
+                                                @foreach (var renglon in pedido.RenglonesDTO)
+                                                {
+                                                    <div class="product-item"
+                                                         data-product-name="@renglon.ProductoNombre">
 
-                                                    <span class="product-quantity">
-                                                        @renglon.Cantidad
-                                                    </span>
-                                                </div>
-                                            }
+                                                        <span class="product-name">
+                                                            @renglon.ProductoNombre
+                                                        </span>
 
+                                                        <span class="product-quantity">
+                                                            @renglon.Cantidad
+                                                        </span>
+                                                    </div>
+                                                }
+
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            }
                         }
+                        
 
                     </div>
 
@@ -138,19 +156,40 @@
     private int TotalGlobalClientes = 0;
     private DateOnly FechaSeleccionada = DateOnly.FromDateTime(DateTime.Today + TimeSpan.FromDays(1));
 
+    private bool BuscandoPedidos = false;
+    private bool BusquedaPedidosRealizada = false;
+    private string? ErrorPedidos;
+
     private async Task ObtenerPedidos()
     {
-        var respuesta = await http.GetPedidos<List<GetPedidoDTO>>(FechaSeleccionada);
-        if (!respuesta.Error)
-        {
-            Pedidos = respuesta.Respuesta ?? new();
+        BuscandoPedidos = true;
+        BusquedaPedidosRealizada = true;
+        ErrorPedidos = null;
 
-            TotalGlobalProductos = Pedidos.Sum(p => p.RenglonesDTO.Sum(r => r.Cantidad));
-            TotalGlobalClientes = Pedidos.Count;
-        }
-        else
+        try
         {
-            // Manejar error de la solicitud
+            var respuesta = await http.GetPedidos<List<GetPedidoDTO>>(FechaSeleccionada);
+            if (respuesta.Error)
+            {
+                ErrorPedidos = "No se pudo obtener el listado de pedidos.";
+                Pedidos = new();
+            }
+            else
+            {
+                Pedidos = respuesta.Respuesta ?? new();
+
+                TotalGlobalProductos = Pedidos.Sum(p => p.RenglonesDTO.Sum(r => r.Cantidad));
+                TotalGlobalClientes = Pedidos.Count;
+            }
+        }
+        catch
+        {
+            ErrorPedidos = "Ocurrió un error al consultar los pedidos.";
+            Pedidos = new();
+        }
+        finally
+        {
+            BuscandoPedidos = false;
         }
     }
 }

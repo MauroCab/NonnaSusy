@@ -51,6 +51,16 @@
                                         <span class="material-symbols-outlined">inventory_2</span>
                                     </div>
                                     <h2>Líneas de Pedido</h2>
+                                    <div class="add-product-area">
+                                        <button class="add-product-button"
+                                                id="add-product-btn"
+                                                type="button"
+                                                @onclick="AgregarProducto">
+
+                                            <span class="material-symbols-outlined add-icon">add</span>
+                                            <span>Añadir línea</span>
+                                        </button>
+                                    </div>
                                 </div>
 
                                 <div class="product-lines" id="product-lines-container">
@@ -116,18 +126,6 @@
 
                                     </div>
                                 </div>
-
-                                <div class="add-product-area">
-                                    <button class="add-product-button"
-                                            id="add-product-btn"
-                                            type="button"
-                                            @onclick="AgregarProducto">
-
-                                        <span class="material-symbols-outlined add-icon">add</span>
-                                        <span>Añadir otra línea</span>
-                                    </button>
-                                </div>
-
                                 
                             </div>
                         </section>
@@ -138,10 +136,26 @@
                         <section class="summary-card">
                             
 
-                            <button class="save-button" type="button" @onclick="GuardarPedido">
-                                <span class="material-symbols-outlined">save</span>
-                                <span>Guardar Pedido</span>
+                            <button class="save-button"
+                                    @onclick="GuardarPedido"
+                                    disabled="@GuardandoPedido">
+
+                                @if (GuardandoPedido)
+                                {
+                                    <span>Guardando pedido...</span>
+                                }
+                                else
+                                {
+                                    <span>Agregar pedido</span>
+                                }
                             </button>
+
+                            @if (!string.IsNullOrEmpty(MensajePedido))
+                            {
+                                <p class="@(PedidoGuardado ? "mensaje-exito" : "mensaje-error")">
+                                    @MensajePedido
+                                </p>
+                            }
 
                         </section>
                     </aside>
@@ -152,12 +166,16 @@
 </section>
 
 @code {
-      
+
     private List<Cliente> Clientes = new();
     private List<Producto> Productos = new();
 
     private int ClienteSeleccionadoID;
     private int ProductoSeleccionadoID;
+
+    private bool GuardandoPedido = false;
+    private bool PedidoGuardado = false;
+    private string MensajePedido = "";
 
     private int CantidadSeleccionada = 1;
     private List<CrearRenglonDTO> RenglonesTemporales = new();
@@ -210,18 +228,55 @@
 
     private async Task GuardarPedido()
     {
+
+        if (GuardandoPedido)
+            return;
+
         if (ClienteSeleccionadoID == 0)
             return;
 
         if (RenglonesTemporales.Count == 0)
             return;
 
-        var pedido = new CrearPedidoDTO
-        {
-            ClienteID = ClienteSeleccionadoID,
-            RenglonesDTO = RenglonesTemporales.ToList()
-        };
+        GuardandoPedido = true;
+        PedidoGuardado = false;
+        MensajePedido = "";
 
-        var response = await http.Post<CrearPedidoDTO>("api/Pedidos", pedido);
+        #region insercion
+        try
+        {
+            var pedido = new CrearPedidoDTO
+            {
+                ClienteID = ClienteSeleccionadoID,
+                RenglonesDTO = RenglonesTemporales.ToList()
+            };
+            
+            var response = await http.Post<CrearPedidoDTO>("api/Pedidos", pedido);
+
+            if (!response.Error)
+            {
+                PedidoGuardado = true;
+                MensajePedido = "¡Pedido guardado correctamente!";
+
+                RenglonesTemporales.Clear();
+                ClienteSeleccionadoID = 0;
+            }
+            else
+            {
+                MensajePedido = "No se pudo guardar el pedido.";
+            }
+        }
+        catch (Exception ex)
+        {
+            MensajePedido = $"Ocurrió un error al intentar guardar el pedido: {ex.Message}";
+        }
+        finally
+        {
+            GuardandoPedido = false;
+        }
+
+        
+
+        #endregion
     }
 }

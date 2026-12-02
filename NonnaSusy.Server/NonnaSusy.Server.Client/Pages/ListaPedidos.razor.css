@@ -190,7 +190,19 @@ button {
     background: var(--secondary-container);
     color: var(--primary);
     font-size: 12px;
-    font-weight: 700
+    font-weight: 700;
+
+    &:hover {
+    filter: brightness(0.95);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+    }
+
+    &:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: none;
+    filter: brightness(0.90);
+    }
 }
 
 .toolbar {
